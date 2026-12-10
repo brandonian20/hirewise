@@ -1,0 +1,1 @@
+ document.getElementById('refs').innerHTML=Object.entries(REFS).sort((a,b)=>a[1].apa.localeCompare(b[1].apa)).map(([k,r])=>`<li id="ref-${k}">${r.apa} <a href="${r.url}" target="_blank" rel="noopener noreferrer">Source ↗</a></li>`).join('');

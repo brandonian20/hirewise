@@ -1,0 +1,58 @@
+[
+  {
+    "id": "17049750",
+    "credit": "Tran Nhu Tuan",
+    "page": "https://www.pexels.com/photo/smiling-woman-working-on-laptop-sitting-at-desk-17049750/",
+    "alt": "Woman using a laptop at a desk",
+    "remote": "https://images.pexels.com/photos/17049750/pexels-photo-17049750.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "local": "assets/photos/17049750.jpg"
+  },
+  {
+    "id": "7490461",
+    "credit": "Kampus Production",
+    "page": "https://www.pexels.com/photo/a-man-using-a-laptop-7490461/",
+    "alt": "Man working on a laptop at home",
+    "remote": "https://images.pexels.com/photos/7490461/pexels-photo-7490461.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "local": "assets/photos/7490461.jpg"
+  },
+  {
+    "id": "4064647",
+    "credit": "Marcus Aurelius",
+    "page": "https://www.pexels.com/photo/photo-of-woman-using-laptop-4064647/",
+    "alt": "Woman using a laptop at an accessible workspace",
+    "remote": "https://images.pexels.com/photos/4064647/pexels-photo-4064647.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "local": "assets/photos/4064647.jpg"
+  },
+  {
+    "id": "5439139",
+    "credit": "Tima Miroshnichenko",
+    "page": "https://www.pexels.com/photo/a-person-holding-documents-5439139/",
+    "alt": "Documents being examined at a workspace",
+    "remote": "https://images.pexels.com/photos/5439139/pexels-photo-5439139.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "local": "assets/photos/5439139.jpg"
+  },
+  {
+    "id": "5439449",
+    "credit": "Tima Miroshnichenko",
+    "page": "https://www.pexels.com/photo/man-reading-a-contract-5439449/",
+    "alt": "Recruiter reviewing documents",
+    "remote": "https://images.pexels.com/photos/5439449/pexels-photo-5439449.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "local": "assets/photos/5439449.jpg"
+  },
+  {
+    "id": "8428063",
+    "credit": "Kampus Production",
+    "page": "https://www.pexels.com/photo/person-using-a-laptop-8428063/",
+    "alt": "Hands working with documents and a laptop",
+    "remote": "https://images.pexels.com/photos/8428063/pexels-photo-8428063.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "local": "assets/photos/8428063.jpg"
+  },
+  {
+    "id": "3747069",
+    "credit": "Polina Zimmerman",
+    "page": "https://www.pexels.com/photo/person-using-laptop-3747069/",
+    "alt": "Hands typing on a laptop",
+    "remote": "https://images.pexels.com/photos/3747069/pexels-photo-3747069.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "local": "assets/photos/3747069.jpg"
+  }
+]
