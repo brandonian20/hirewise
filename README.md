@@ -68,3 +68,19 @@ Replaces SVG people/scenes with attributed Pexels photographs, policy-dependent 
 ## V5.4.1 — Simplified applicant journey controls
 
 Removed journey autoplay and the manual motion toggle. Scene and photo transitions play automatically when a scene is rendered, respecting the system reduced-motion setting. Learners advance at their own pace using stage tabs or Previous/Next. A dedicated View applicant profile button opens the currently selected applicant in the existing accessible dialog. The scoring model is unchanged.
+
+## V5.5 — Custom fictional applicant
+
+Use **Meet the applicants** before answering guided questions, or **Your applicant** in the results journey. Select the custom profile tab, set the fictional name, age and circumstances, then choose **Use this applicant**. Select the custom applicant again to revisit the journey; **View applicant profile** opens the editor. Edits do not modify policy scores, and no individual hiring prediction is made. Custom information is held in page memory only (refreshing clears it); do not enter real personal information. The default three applicants are preserved. All 10,106 existing model checks passed; Chromium checks with inlined sources verified creation before results, switching personas, editing, four stages, score invariance and mobile width. Direct hosted navigation and external photography were not verified. Copy previously downloaded images into assets/photos/ before deployment.
+
+### V5.6 usability update
+- Dedicated independent profile actions on each applicant card; custom applicant retains its editor.
+- Compact photo/quote header with full-width policy explanations, two columns where space permits.
+- Stable Previous/Next controls above the changing content and additional navigation below it; bottom navigation returns directly to the next scene's controls. Live changes preserve the current stage.
+- Scroll-aware results contents toolbar, with current section indication, responsive popup, and an automatically opened side rail on wide guided-results screens. It stays hidden before results are revealed.
+- Existing model and evidence unchanged. Chromium interaction checks used inlined sources because direct file navigation was blocked. External photography was blocked during testing; local photo filenames remain unchanged.
+
+### V5.7 applicant impact refinements
+- Explicit positive, negative, mixed and neutral applicant-specific narrative classifications, with text labels and tinted left borders. These are qualitative implications, not individual hiring outcomes or score changes. Generic context without a specific implication remains neutral.
+- Custom applicant access, referrals, education, language, work samples and salary context influence classifications.
+- Reset fields and Use this applicant share matching dimensions, with secondary/primary styling preserved. Reset also clears stale name validation errors.

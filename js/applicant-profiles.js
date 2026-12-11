@@ -11,13 +11,55 @@ const IMPACT={
  Sofia:{access:{digital:'A fixed digital assessment may not accommodate all of her accessibility needs.',hybrid:'Alternative channels and accommodation requests can help her participate on comparable terms.'},physical:{none:'She need not provide physical measurements or a photograph for this policy.',job:'Any physical requirement must relate to the job, rather than her wheelchair use alone.',all:'Universal physical requirements could introduce barriers unrelated to her software engineering abilities.'},traits:{none:'The application does not request her disability status as a protected trait.',audit:'Disability data may support group-level auditing if handled lawfully and securely.',score:'Using disability status for scoring could introduce discrimination unrelated to job performance.'},assessment:{loose:'An inconsistent assessment may overlook whether the format is accessible to her.',structured:'A shared job-related rubric can focus on her technical skills, although accessibility still needs separate attention.'},transparency:{undisclosed:'She has no specified formal route to ask whether an accommodation was considered.',disclosed:'She knows AI is used but has no specified formal appeal route.',reasons:'She can request reasons and contest a decision; the appeal route still needs to be accessible.'}}
 };
 const COMMON_IMPACT={oversight:{auto:'An automated rejection may leave relevant context unexamined by a recruiter.',shortlist:'A recruiter sees the shortlist, but a rejected application may not receive individual review.',all:'A reviewer can consider the context of a proposed rejection, without guaranteeing a different result.'},audit:{none:'Unequal outcomes affecting applicants with similar circumstances may remain undetected.',process:'A process audit can check whether procedures are applied consistently.',group:'A suitable group audit could reveal patterns affecting applicants with similar circumstances; it does not establish what happens to any one person.'},transparency:{undisclosed:'There is no specified formal way to learn how AI contributed to a rejection or contest it.',disclosed:'AI use is disclosed, but reasons and a formal appeal are not specified.',reasons:'Reasons and an appeal route give an opportunity to challenge a decision, not a guarantee of reversal.'},security:{basic:'The personal information submitted may be exposed to greater handling risk; no breach is predicted.',strong:'Access limits, retention controls, logs and recovery provide stronger modeled safeguards for submitted information.'}};
-function personalImpact(p,k,o){const d=PROFILE_DETAILS[APPLICANTS.indexOf(p)];return IMPACT[p.name]?.[k]?.[o]||COMMON_IMPACT[k]?.[o]||`Relevant context: ${d[PROFILE_FIELD[k]]}. The selected policy applies to this applicant as it does to the wider applicant pool; no individual outcome is inferred.`;}
+function personalImpact(p,k,o){if(p.custom)return customImpact(p,k,o);const d=PROFILE_DETAILS[APPLICANTS.indexOf(p)];return IMPACT[p.name]?.[k]?.[o]||COMMON_IMPACT[k]?.[o]||`Relevant context: ${d[PROFILE_FIELD[k]]}. The selected policy applies to this applicant as it does to the wider applicant pool; no individual outcome is inferred.`;}
+/* Qualitative applicant implications, separate from organization-wide scores.
+   Explicit policy mappings and profile overrides; never infer sentiment from prose. */
+const IMPACT_LABELS={positive:'Supports applicant',negative:'Potential disadvantage',mixed:'Mixed implications',neutral:'Neutral impact'};
+const IMPACT_TYPES={
+ access:{digital:'mixed',hybrid:'mixed'},
+ traits:{none:'positive',audit:'mixed',score:'negative'},
+ physical:{none:'positive',job:'mixed',all:'negative'},
+ salary:{none:'positive',optional:'mixed',required:'negative'},
+ pastwork:{none:'neutral',portfolio:'positive',confidential:'negative'},
+ education:{none:'neutral',degree:'mixed',ranking:'mixed'},
+ connections:{ignored:'neutral',noted:'neutral',fast:'mixed'},
+ language:{none:'neutral',job:'mixed',ai:'mixed'},
+ assessment:{loose:'negative',structured:'positive'},
+ oversight:{auto:'negative',shortlist:'mixed',all:'positive'},
+ audit:{none:'negative',process:'positive',group:'mixed'},
+ transparency:{undisclosed:'negative',disclosed:'mixed',reasons:'positive'},
+ security:{basic:'negative',strong:'positive'}
+};
+const PERSONA_IMPACT_TYPES={
+ Andrea:{access:{digital:'negative',hybrid:'positive'},education:{none:'positive',degree:'positive',ranking:'negative'},connections:{ignored:'positive',fast:'negative'},language:{none:'positive',ai:'negative'}},
+ Miguel:{pastwork:{none:'positive',portfolio:'mixed'},education:{ranking:'mixed'}},
+ Sofia:{access:{digital:'negative',hybrid:'positive'},assessment:{structured:'mixed'},transparency:{reasons:'mixed'}}
+};
+function personalImpactType(p,k,o){
+ if(p.custom){
+  const d=customValues;
+  if(k==='access')return o==='digital'?(d.access==='Reliable digital access'?'mixed':'negative'):(d.access==='Reliable digital access'?'neutral':'positive');
+  if(k==='connections'&&o==='fast')return d.connections==='No internal referral'?'negative':'positive';
+  if(k==='education'&&o==='ranking')return d.education==='Highly ranked university'?'positive':'negative';
+  if(k==='language'&&o==='ai')return d.language==='Comfortable using Filipino and English'?'mixed':'negative';
+  if(k==='pastwork'&&o==='portfolio'&&d.work.includes('confidential'))return 'mixed';
+  if(k==='pastwork'&&o==='none')return d.work.includes('confidential')?'positive':'neutral';
+  if(k==='salary'&&o==='optional'&&d.salary==='No previous full-time salary')return 'neutral';
+  return IMPACT_TYPES[k]?.[o]||'neutral';
+ }
+ // Generic context without a concrete personal implication stays neutral.
+ if(!IMPACT[p.name]?.[k]?.[o]&&!COMMON_IMPACT[k]?.[o])return 'neutral';
+ return PERSONA_IMPACT_TYPES[p.name]?.[k]?.[o]||IMPACT_TYPES[k]?.[o]||'neutral';
+}
+function renderPersonalImpact(p,k,o){
+ const type=personalImpactType(p,k,o);
+ return `<span class="personal-impact impact-${type}"><span class="impact-label">${IMPACT_LABELS[type]}</span><b>For ${p.name}:</b> ${personalImpact(p,k,o)}</span>`;
+}
 let profileIndex=0,profileOpener=null;
 const profileDialog=$('applicant-profile');
-function renderProfile(i){profileIndex=i;const a=APPLICANTS[i],d=PROFILE_DETAILS[i];$('profile-tabs').innerHTML=APPLICANTS.map((p,j)=>`<button type="button" class="secondary" data-profile-tab="${j}" aria-pressed="${i===j}">${p.name}</button>`).join('');const fields=(pairs)=>pairs.map(([label,k])=>`<div><dt>${label}</dt><dd>${d[k]}</dd></div>`).join('');$('profile-content').innerHTML=`<div class="profile-hero">${photoMarkup(a.photo,true)}<div><h3>${a.name}, ${a.age}</h3><p>${a.role}</p><blockquote>“${d.quote}”</blockquote></div></div><p>${a.bio}</p><h3>Professional background</h3><dl class="profile-fields">${fields([['Education','education'],['Experience','experience'],['Skills','skills'],['Career aspiration','goal'],['Work samples','work']])}</dl><h3>Personal circumstances</h3><dl class="profile-fields">${fields([['Salary history','salary'],['Professional connections','connections'],['Application accessibility','access'],['Language','language'],['Personal context','traits'],['Physical requirements','physical']])}</dl><p class="muted profile-disclaimer">Fictional profile; stock photography is illustrative. These details are provided for ethical reflection, not as information employers are entitled to collect or use for scoring.</p>`;wireJourneyPhotos();}
+function renderProfile(i){profileIndex=i;const a=APPLICANTS[i],d=a.custom?customDetails(a):PROFILE_DETAILS[i];$('profile-tabs').innerHTML=APPLICANTS.map((p,j)=>`<button type="button" class="secondary" data-profile-tab="${j}" aria-pressed="${i===j}">${p.custom?'Your applicant':p.name}</button>`).join('');if(a.custom){renderCustomEditor();return;}const fields=(pairs)=>pairs.map(([label,k])=>`<div><dt>${label}</dt><dd>${d[k]}</dd></div>`).join('');$('profile-content').innerHTML=`<div class="profile-hero">${photoMarkup(a.photo,true)}<div><h3>${a.name}, ${a.age}</h3><p>${a.role}</p><blockquote>“${d.quote}”</blockquote></div></div><p>${a.bio}</p><h3>Professional background</h3><dl class="profile-fields">${fields([['Education','education'],['Experience','experience'],['Skills','skills'],['Career aspiration','goal'],['Work samples','work']])}</dl><h3>Personal circumstances</h3><dl class="profile-fields">${fields([['Salary history','salary'],['Professional connections','connections'],['Application accessibility','access'],['Language','language'],['Personal context','traits'],['Physical requirements','physical']])}</dl><p class="muted profile-disclaimer">Fictional profile; stock photography is illustrative. These details are provided for ethical reflection, not as information employers are entitled to collect or use for scoring.</p>`;wireJourneyPhotos();}
 function openProfile(i,opener){profileOpener=opener;renderProfile(i);profileDialog.showModal();$('profile-close').focus();}
 $('meet-applicants').addEventListener('click',e=>openProfile(0,e.currentTarget));
-$('view-applicant-profile').addEventListener('click',e=>openProfile(applicantIndex,e.currentTarget));
 $('profile-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-profile-tab]');if(b){renderProfile(+b.dataset.profileTab);$('profile-tabs').querySelector(`[data-profile-tab="${profileIndex}"]`).focus();}});
 $('profile-close').addEventListener('click',()=>profileDialog.close());
 profileDialog.addEventListener('close',()=>{if(profileOpener?.isConnected)profileOpener.focus();});
