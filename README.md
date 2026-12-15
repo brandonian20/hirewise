@@ -1,4 +1,4 @@
-# HireWise — IS 201 integrated prototype
+# HireWise — IS 201 final project
 
 Static four-page website. No build step, dependency installation, API keys or backend. Open `index.html` in a browser, or serve locally with `python3 -m http.server 8000` from this directory and visit `http://localhost:8000`. For GitHub Pages, upload the contents of this directory to a public repository and select the relevant branch and root in Settings > Pages.
 
@@ -9,17 +9,16 @@ Static four-page website. No build step, dependency installation, API keys or ba
 - New: CIA-related controls, two new indicators, additional conditional rules, animated symbolic pipeline, consequence transitions and causal explorer.
 
 ## Model
-15 policy variables, 9 indicators, 36 direct rules, 11 interactions (10 pairwise, one three-variable). 1,889,568 combinations. Scores are illustrative indices, not applicant probabilities. Presets are deterministic multi-start coordinate searches, not global optima; the rights lens includes non-negotiable exclusions. Original evidence statements are retained where appropriate and should be checked by the group. All added coefficients are provisional. The model does not represent actual hiring decisions. No real data is collected.
+15 policy variables, 9 indicators, 36 direct rules, 11 interactions (10 pairwise, one three-variable). 1,889,568 combinations. Scores are illustrative indices, not applicant probabilities. Presets are deterministic multi-start coordinate searches, not global optima; the rights lens includes non-negotiable exclusions. Evidence and assumptions are documented in the rule explorer. Coefficients are illustrative and not empirically calibrated. The model does not represent actual hiring decisions. No real data is collected.
 
 ## QA
 `node tests/model.test.cjs` — tests 10,000 seeded samples, all local interaction truth-table cells and six presets, checking bounds, trace arithmetic, rule reachability, citation keys, invalid input and no all-100 result in tested states. Not exhaustive global enumeration. Chromium DOM tests used inlined copies of all four pages because local URL navigation was blocked by the execution environment. Checked desktop and 390px width, controls, presets, reset, interaction activation, motion toggle, methodology filter and references; no page errors observed. Actual local/hosted navigation and external links still need verification.
 
-## Submission checklist
-- Verify bibliography, legal currency and every evidence-to-rule inference.
-- Review coefficients and conduct sensitivity analysis; confirm group validation.
-- Confirm final individual contributions and AI-use disclosure.
-- Replace presentation notice with verified 10–12 minute YouTube embed.
-- Deploy to GitHub Pages and verify all links and keyboard/screen-reader usability.
+## Evidence and release notes
+- The 15 December 2026 source review and its scope are documented in EVIDENCE-REVIEW.md.
+- Scores are hypothetical educational indices; independent expert calibration and complete full-text verification are not claimed.
+- The public-facing pages contain no submission reminders. This archive does not include a presentation video or locally downloaded stock photographs; preserve any existing deployed media when updating the site.
+- Published-site navigation and media availability were not verified in this packaging pass.
 
 ## Version 2 — guided experience and live sandbox
 The simulator opens in guided mode with 15 unanswered decisions grouped into four themes. No score is revealed until the learner completes and reviews all decisions. The live sandbox retains immediate feedback and presets, with category-based controls; reference choices fill any unanswered fields when entering live mode. Changing a live policy or applying a preset adopts the resulting full configuration. Guided results compare with the reference policy. Choices are retained within the open page, not after reload. Pipeline cards display the actual active rule contributions by stage, with cross-stage interactions assigned to the latest involved stage; decorative looping motion has been removed. Finite reveal transitions, motion pause and reduced-motion preferences remain.
