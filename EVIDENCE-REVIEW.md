@@ -18,7 +18,7 @@ The links below identify evidence used in this review, which can differ from the
 |---|---|---|---|---|
 | agan2025 | R08, R09 | Publisher abstract / working-paper record | Nondisclosure can trigger adverse inferences. Does not show that every salary inquiry reduces offers; narrowed R09. | [Source](https://www.nber.org/papers/w29460) |
 | bessen2024 | R07, R09 | Publisher metadata / author institution summary | Supports wage-gap concern and reported 6.2% and 5.8% gains in the published study; US policy context, not Philippine estimates. | [Source](https://sites.bu.edu/tpri/2024/05/01/perpetuating-wage-inequality-evidence-from-salary-history-bans/) |
-| hb9600 | R07, R09 | Official legislative record | Historical 19th Congress bill; not an enacted statute or evidence of current pending status. Corrected both salary rules. | [Source](https://issuances-library.senate.gov.ph/bills/house-bill-no-9600-19th-congress) |
+| hb9600 | R07, R09 | Official legislative record | Historical 19th Congress bill; not an enacted statute or evidence of current pending status. Corrected both salary rules. | [House PDF](https://docs.congress.hrep.online/legisdocs/basic_19/HB09600.pdf) · [Senate record](https://issuances-library.senate.gov.ph/bills/house-bill-no-9600-19th-congress) |
 | npc2024 | R17, R22 | Regulator listing / indexed advisory | Supports transparency, human intervention and contestability in AI personal-data processing. Advisory is guidance, not a blanket statutory prohibition on automated hiring. | [Source](https://privacy.gov.ph/pips-and-pics/advisories-circulars/) |
 | npcirr2016 | R20 | Regulator text | Section 34 addresses the right to be informed including automated decision-making and profiling; use alongside the Act and applicable issuances. | [Source](https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012/) |
 | nyc_aedt | Background only | Official agency guidance | NYC requirements are comparative context only; no active rule cites this entry. Not Philippine law. | [Source](https://home4.nyc.gov/site/dca/about/automated-employment-decision-tools.page) |
@@ -76,3 +76,8 @@ The links below identify evidence used in this review, which can differ from the
 `node tests/model.test.cjs` passed: 10,106 configurations, 47 reachable rule IDs. A baseline comparison is documented below.
 
 Original-versus-revised regression: all rule coefficients, predicates and six preset policies matched; all 10,000 seeded score vectors were identical.
+
+
+## Bibliographic corrections — 15 December 2026
+
+Updated the NPC Advisory PDF URL and House Bill 9600 PDF URL using the supplied replacement links; direct PDF accessibility still requires confirmation. Added conference venue and page details for Raghavan et al., page details for Glazko et al., the NIST AI 100-1 report identifier and full institutional author, and the PSA author-year citation. Added the reported 76.3% employee-referral statistic to R16 as Philippine recruitment context, not evidence of discriminatory effects. No coefficients or interaction predicates were changed. These corrections do not establish completion of the group's 14 manual source checks or expert validation.
